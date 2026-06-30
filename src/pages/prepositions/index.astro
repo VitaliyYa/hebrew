@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Справочник по предлогам"
+  description="Будущая страница справочника по предлогам современного иврита."
+>
+  <section class="site-container grid gap-10 py-14 md:grid-cols-[1fr_0.8fr] md:py-20">
+    <div>
+      <p class="font-black text-ivrit-violet">Справочник</p>
+      <h1 class="mt-3 max-w-4xl text-4xl font-black leading-tight md:text-6xl">
+        Предлоги будут здесь
+      </h1>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">
+        В старой версии сайта есть справочник по предлогам, но на этом этапе данные намеренно не
+        извлекаются. Эта страница фиксирует место будущего раздела и дизайн будущего интерфейса.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          class="rounded-lg bg-ivrit-violet px-5 py-3 font-bold text-white hover:bg-[#514286]"
+          href={`${import.meta.env.BASE_URL}materials/`}
+        >
+          К материалам
+        </a>
+        <a
+          class="rounded-lg border border-ivrit-violet/20 bg-white/75 px-5 py-3 font-bold text-ink hover:border-ivrit-violet/40"
+          href={`${import.meta.env.BASE_URL}about/`}
+        >
+          О проекте
+        </a>
+      </div>
+    </div>
+    <aside class="surface rounded-lg p-6">
+      <p class="text-sm font-black text-ivrit-violet">Будущий формат</p>
+      <div class="mt-5 rounded-md bg-ink p-4 text-sm leading-7 text-white">
+        <p dir="rtl" lang="he" class="text-3xl font-black">אל, על, ב־</p>
+        <p class="mt-4 text-white/74">
+          Данные появятся в <code>src/data/prepositions/</code> отдельным JSON-файлом.
+        </p>
+      </div>
+      <ul class="mt-5 space-y-3 text-muted">
+        <li>Поиск по русскому слову и ивриту.</li>
+        <li>Список предлогов и примеров употребления.</li>
+        <li>Аккуратная поддержка RTL-фрагментов.</li>
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import CourseCard from '@components/CourseCard.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Курсы"
+  description="Онлайн-курсы современного иврита: базовые уровни и специальные грамматические темы."
+>
+  <section class="site-container py-14 md:py-20">
+    <p class="font-black text-ivrit-violet">Курсы</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-black leading-tight md:text-6xl">
+      Базовые уровни и специальные темы
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">
+      На первом этапе перенесена часть курсов со старого сайта. Новые страницы добавляются как
+      Markdown-файлы в коллекцию.
+    </p>
+  </section>
+  <section class="site-container">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {courses.map((course) => <CourseCard course={course} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import MaterialCard from '@components/MaterialCard.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const materials = (await getCollection('materials')).sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(materials.map((item) => item.data.category))];
+---
+
+<BaseLayout
+  title="Учебные материалы"
+  description="Таблицы, статьи и ссылки для изучения современного иврита."
+>
+  <section class="site-container py-14 md:py-20">
+    <p class="font-black text-ivrit-violet">Материалы</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-black leading-tight md:text-6xl">
+      Грамматика, таблицы и учебные заметки
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">
+      Вместо старых вкладок используется коллекция Markdown: материал можно искать по категории и
+      расширять без ручной HTML-верстки.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-2" aria-label="Категории материалов">
+      {
+        categories.map((category) => (
+          <span class="rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold text-muted ring-1 ring-ivrit-violet/10">
+            {category}
+          </span>
+        ))
+      }
+    </div>
+  </section>
+  <section class="site-container">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {materials.map((material) => <MaterialCard material={material} />)}
+    </div>
+  </section>
+</BaseLayout>

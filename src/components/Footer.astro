@@ -1,0 +1,26 @@
+---
+import { SITE } from '@data/site';
+---
+
+<footer class="mt-24 border-t border-ivrit-violet/10 bg-white/70">
+  <div class="site-container grid gap-6 py-10 text-sm text-muted sm:grid-cols-[1fr_auto]">
+    <div>
+      <p class="font-semibold text-ink">© {SITE.author}, {SITE.copyrightYears}</p>
+      <p class="mt-2 max-w-2xl">{SITE.description}</p>
+    </div>
+    <div class="flex flex-col gap-2 sm:text-right">
+      <a
+        class="underline decoration-ivrit-violet/30 underline-offset-4 hover:text-ivrit-violet"
+        href={`mailto:${SITE.email}`}
+      >
+        {SITE.email}
+      </a>
+      <a
+        class="underline decoration-ivrit-violet/30 underline-offset-4 hover:text-ivrit-violet"
+        href="https://serbel.net/privacypolicy.html"
+      >
+        Privacy policy
+      </a>
+    </div>
+  </div>
+</footer>

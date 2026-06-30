@@ -1,0 +1,22 @@
+---
+import ContentLayout from '@layouts/ContentLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const materials = await getCollection('materials');
+  return materials
+    .filter((material) => !material.data.externalUrl)
+    .map((material) => ({ params: { slug: material.id }, props: { material } }));
+}
+
+const { material } = Astro.props;
+const { Content } = await render(material);
+---
+
+<ContentLayout
+  title={material.data.title}
+  description={material.data.description}
+  eyebrow={material.data.category}
+>
+  <Content />
+</ContentLayout>

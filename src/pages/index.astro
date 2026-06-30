@@ -1,0 +1,82 @@
+---
+import CourseCard from '@components/CourseCard.astro';
+import Hero from '@components/Hero.astro';
+import MaterialCard from '@components/MaterialCard.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+import { getCollection } from 'astro:content';
+
+const courses = (await getCollection('courses'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const materials = (await getCollection('materials'))
+  .filter((item) => item.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<BaseLayout title="Современный иврит для русскоязычных учеников" description={SITE.description}>
+  <Hero
+    eyebrow="Курсы, материалы, грамматика"
+    title="Иврит, который виден как система"
+    description="Новая статическая версия сайта «Иврить»: быстрый каркас для курсов, учебных материалов и будущего справочника предлогов."
+  />
+
+  <section class="site-container py-12">
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="surface rounded-lg p-6">
+        <p class="text-4xl font-black text-ivrit-violet">א-ו</p>
+        <h2 class="mt-3 text-xl font-black">Уровни и траектории</h2>
+        <p class="mt-2 leading-7 text-muted">
+          От базового алефа до специальных грамматических курсов.
+        </p>
+      </div>
+      <div class="surface rounded-lg p-6">
+        <p class="text-4xl font-black text-ivrit-pink">ניקוד</p>
+        <h2 class="mt-3 text-xl font-black">Огласовки и морфология</h2>
+        <p class="mt-2 leading-7 text-muted">
+          Материалы помогают видеть закономерности, а не запоминать хаос.
+        </p>
+      </div>
+      <div class="surface rounded-lg p-6">
+        <p class="text-4xl font-black text-ivrit-cyan">RTL</p>
+        <h2 class="mt-3 text-xl font-black">Готовность к ивриту</h2>
+        <p class="mt-2 leading-7 text-muted">
+          Фрагменты на иврите размечаются с учетом направления письма.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-container py-12">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-black text-ivrit-violet">Курсы</p>
+        <h2 class="mt-2 text-3xl font-black md:text-4xl">Демонстрационный перенос курсов</h2>
+      </div>
+      <a
+        class="font-bold text-ivrit-violet underline underline-offset-4 hover:text-ivrit-pink"
+        href={`${import.meta.env.BASE_URL}courses/`}>Все курсы</a
+      >
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {courses.map((course) => <CourseCard course={course} />)}
+    </div>
+  </section>
+
+  <section class="site-container py-12">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-black text-ivrit-violet">Материалы</p>
+        <h2 class="mt-2 text-3xl font-black md:text-4xl">Опорные учебные разделы</h2>
+      </div>
+      <a
+        class="font-bold text-ivrit-violet underline underline-offset-4 hover:text-ivrit-pink"
+        href={`${import.meta.env.BASE_URL}materials/`}>Все материалы</a
+      >
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {materials.map((material) => <MaterialCard material={material} />)}
+    </div>
+  </section>
+</BaseLayout>

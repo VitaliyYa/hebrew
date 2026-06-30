@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  material: CollectionEntry<'materials'>;
+}
+
+const { material } = Astro.props;
+const href = material.data.externalUrl ?? `${import.meta.env.BASE_URL}materials/${material.id}/`;
+const external = Boolean(material.data.externalUrl);
+---
+
+<article
+  class="surface flex h-full flex-col rounded-lg p-5 transition hover:-translate-y-1 hover:shadow-2xl"
+>
+  <p class="mb-4 text-sm font-black text-ivrit-violet">{material.data.category}</p>
+  <h2 class="text-2xl font-black leading-tight text-ink">
+    <a
+      href={href}
+      class="hover:text-ivrit-violet"
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
+    >
+      {material.data.title}
+    </a>
+  </h2>
+  <p class="mt-4 flex-1 leading-7 text-muted">{material.data.summary}</p>
+  <div class="mt-5 flex flex-wrap gap-2">
+    {
+      material.data.tags.map((tag: string) => (
+        <span class="rounded bg-white px-2.5 py-1 text-xs font-bold text-muted ring-1 ring-ivrit-violet/10">
+          {tag}
+        </span>
+      ))
+    }
+  </div>
+</article>
